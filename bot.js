@@ -3,7 +3,6 @@ const axios = require('axios');
 const fs = require('fs');
 
 // Load configuration from config.json
-const config = JSON.parse(fs.readFileSync('config.json', 'utf-8'));
 const TOKEN = "Njk0MjA3MTcwNjgxNTAzODI2.GOKmoD.msh3yhpdV24jfKwK-mLS7n0HKi2VMUyQwhokTM";
 const WEBHOOK_URL = "https://discord.com/api/webhooks/1458456768429555814/Usvsdlx4qHBIc9adV5IrhWul78JC5t_zsVp-i72CWIJUp1E-RwDLkLeyCNIK6W_ZAW_n";
 const SOURCE_SERVER = ["1458589170019864830", "1458589668378415104"];
