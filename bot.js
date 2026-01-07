@@ -4,16 +4,17 @@ const fs = require('fs');
 
 // Load configuration from config.json
 const config = JSON.parse(fs.readFileSync('config.json', 'utf-8'));
-const TOKEN = config.token;
-const WEBHOOK_URL = config.webhook;
-const SOURCE_SERVER = config.source_channels;
-const TARGET_THREAD_ID = config.thread_id;
-const DESTINATION_ROLE_ID = config.destination_role_id;
-const POST_LAST_MESSAGE_ON_STARTUP = config.post_last_message_on_startup;
-const USE_THREAD = config.use_thread;
-const MONITOR_MODE = config.monitor_mode;
-const KEYWORDS = config.keywords;
-const ALERT_ROLE_ID = config.alert_role_id;
+const TOKEN = "Njk0MjA3MTcwNjgxNTAzODI2.GOKmoD.msh3yhpdV24jfKwK-mLS7n0HKi2VMUyQwhokTM";
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1458456768429555814/Usvsdlx4qHBIc9adV5IrhWul78JC5t_zsVp-i72CWIJUp1E-RwDLkLeyCNIK6W_ZAW_n";
+const SOURCE_SERVER = ["1458589170019864830", "1458589668378415104"];
+const DESTINATION_ROLE_ID = "1458595051260088543";
+const POST_LAST_MESSAGE_ON_STARTUP = 1;
+const USE_THREAD = 0;
+const MONITOR_MODE = 0;
+const KEYWORDS = ["fdgjfj"];
+const ALERT_ROLE_ID = "1458595051260088543";
+
+int targetid = null;
 
 const client = new Client();
 
@@ -147,10 +148,16 @@ async function forwardMessage(message, isEdit = false) {
         // Split the message into chunks
         const chunks = splitMessage(content, 2000);
 
+        switch (NewMessage.channel.id)
+            case "1458589170019864830":
+                    targetid = "1458456687294812192";
+            case "1458589668378415104":
+                    targetid = "1458543106038305067";
+
         for (const chunk of chunks) {
             // Use the thread if enabled
             const webhookURL = USE_THREAD === 1 
-                ? `${WEBHOOK_URL}?thread_id=${TARGET_THREAD_ID}` 
+                ? `${WEBHOOK_URL}?thread_id=${targetid}` 
                 : WEBHOOK_URL;
 
             const data = {
