@@ -3,7 +3,7 @@ const axios = require('axios');
 const fs = require('fs');
 
 // Load configuration from config.json
-const TOKEN = "Njk0MjA3MTcwNjgxNTAzODI2.G45r9a.oBa65hiDXraU8aRi9M6EQy_stUxEOZxEG4NLps";
+const TOKEN = "nigger";
 var WEBHOOK_URL = "https://discord.com/api/webhooks/1458456768429555814/Usvsdlx4qHBIc9adV5IrhWul78JC5t_zsVp-i72CWIJUp1E-RwDLkLeyCNIK6W_ZAW_n";
 const SOURCE_SERVER = ["1458589170019864830", "1458589668378415104"];
 const DESTINATION_ROLE_ID = "1458595051260088543";
