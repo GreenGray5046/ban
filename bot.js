@@ -3,8 +3,8 @@ const axios = require('axios');
 const fs = require('fs');
 
 // Load configuration from config.json
-const TOKEN = "Njk0MjA3MTcwNjgxNTAzODI2.GOKmoD.msh3yhpdV24jfKwK-mLS7n0HKi2VMUyQwhokTM";
-const WEBHOOK_URL = "https://discord.com/api/webhooks/1458456768429555814/Usvsdlx4qHBIc9adV5IrhWul78JC5t_zsVp-i72CWIJUp1E-RwDLkLeyCNIK6W_ZAW_n";
+const TOKEN = "Njk0MjA3MTcwNjgxNTAzODI2.G45r9a.oBa65hiDXraU8aRi9M6EQy_stUxEOZxEG4NLps";
+var WEBHOOK_URL = "https://discord.com/api/webhooks/1458456768429555814/Usvsdlx4qHBIc9adV5IrhWul78JC5t_zsVp-i72CWIJUp1E-RwDLkLeyCNIK6W_ZAW_n";
 const SOURCE_SERVER = ["1458589170019864830", "1458589668378415104"];
 const DESTINATION_ROLE_ID = "1458595051260088543";
 const POST_LAST_MESSAGE_ON_STARTUP = 1;
@@ -13,7 +13,7 @@ const MONITOR_MODE = 0;
 const KEYWORDS = ["fdgjfj"];
 const ALERT_ROLE_ID = "1458595051260088543";
 
-int targetid = null;
+var targetid = "0";
 
 const client = new Client();
 
@@ -33,8 +33,21 @@ client.on('ready', async () => {
                 const lastMessage = messages.first();
 
                 if (lastMessage) {
+
+        switch (lastMessage.channel.id) {
+            case "1458589170019864830":
+                    targetid = "1458456687294812192";
+                    break;
+            case "1458589668378415104":
+                    targetid = "1458543106038305067";
+                    break;
+            default:
+                    console.log("uo no");
+                    break;
+        }
+                    
                     await forwardMessage(lastMessage);
-                    console.log(`Last message from channel ${channelId} forwarded.`);
+                    console.log(`Last message from channel ${channelId} forwarded to ${targetid}.`);
                 } else {
                     console.log(`No messages found in channel ${channelId}.`);
                 }
@@ -82,6 +95,7 @@ function sleep(ms) {
 
 // Function to forward a message to the webhook
 async function forwardMessage(message, isEdit = false) {
+
     try {
         let content = message.content ? message.content : '';
 
@@ -144,14 +158,20 @@ async function forwardMessage(message, isEdit = false) {
             };
         }
 
+        switch (targetid){
+            case "1458456687294812192":
+                WEBHOOK_URL = "https://discord.com/api/webhooks/1458456768429555814/Usvsdlx4qHBIc9adV5IrhWul78JC5t_zsVp-i72CWIJUp1E-RwDLkLeyCNIK6W_ZAW_n";
+                break;
+            case "1458543106038305067":
+                WEBHOOK_URL = "https://discord.com/api/webhooks/1458610444171350176/1ex5xyyZNq7EUNkpbEyQpe9HpxOCmtyaoATLzMnuUKikj4gU8p2Pok9BoQEIJlmOPhj8";
+                break;
+            default:
+                WEBHOOK_URL = "https://discord.com/api/webhooks/1458456768429555814/Usvsdlx4qHBIc9adV5IrhWul78JC5t_zsVp-i72CWIJUp1E-RwDLkLeyCNIK6W_ZAW_n";
+                break;
+        }
+
         // Split the message into chunks
         const chunks = splitMessage(content, 2000);
-
-        switch (NewMessage.channel.id)
-            case "1458589170019864830":
-                    targetid = "1458456687294812192";
-            case "1458589668378415104":
-                    targetid = "1458543106038305067";
 
         for (const chunk of chunks) {
             // Use the thread if enabled
@@ -195,10 +215,22 @@ async function forwardMessage(message, isEdit = false) {
 
 // Event listener for new messages
 client.on('messageCreate', async (message) => {
-    if (message.author.id === client.user.id) return;
 
     // Check if the message is in one of the monitored channels
     if (SOURCE_SERVER.includes(message.channel.id)) {
+
+        switch (message.channel.id) {
+            case "1458589170019864830":
+                    targetid = "1458456687294812192";
+                    break;
+            case "1458589668378415104":
+                    targetid = "1458543106038305067";
+                    break;
+            default:
+                    console.log("uo no");
+                    break;
+        }
+
         await forwardMessage(message);
         console.log(`New message from channel ${message.channel.id} forwarded.`);
     }
@@ -218,6 +250,19 @@ client.on('messageUpdate', async (oldMessage, newMessage) => {
 
     // Check if the edited message is in one of the monitored channels
     if (SOURCE_SERVER.includes(newMessage.channel.id)) {
+
+        switch (newMessage.channel.id) {
+            case "1458589170019864830":
+                    targetid = "1458456687294812192";
+                    break;
+            case "1458589668378415104":
+                    targetid = "1458543106038305067";
+                    break;
+            default:
+                    console.log("uo no");
+                    break;
+        }
+
         await forwardMessage(newMessage, true);
         console.log(`Edited message from channel ${newMessage.channel.id} forwarded.`);
     }
